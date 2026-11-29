@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>KaamMitra — Local Services Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">K</span><span>KaamMitra<small>काम का सही साथी</small></span></a>
+  <nav><button class="ghost" id="homeBtn">होम</button><button class="ghost" id="myBookingsBtn">मेरी बुकिंग</button><button class="ghost" id="dashboardBtn">डैशबोर्ड</button></nav>
+  <div class="auth-actions"><span id="userLabel" class="muted"></span><button id="loginBtn" class="btn light">लॉगिन</button><button id="logoutBtn" class="btn light hidden">लॉगआउट</button></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">उत्तर प्रदेश • बिहार</p><h1>अपने आसपास सही सेवा<br><em>आसानी से खोजें।</em></h1>
+      <p>खेती, घर की मरम्मत, निर्माण और शादी-समारोह की सेवाएँ एक ही जगह।</p>
+      <div class="hero-actions"><a class="btn primary" href="#discover">सेवा खोजें</a><button class="btn outline" id="joinProviderBtn">सेवा प्रदाता बनें</button></div>
+    </div>
+    <div class="hero-art"><div class="art-circle">🤝</div><div class="art-note">स्थानीय काम • स्थानीय लोग</div></div>
+  </section>
+
+  <section id="discover" class="section">
+    <div class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>अपनी जरूरत की सेवा चुनें</h2></div><span class="muted" id="resultCount"></span></div>
+    <div class="filters"><input id="searchInput" placeholder="सेवा या कामगार खोजें…"><select id="categoryFilter"><option value="">सभी कैटेगरी</option></select><input id="districtInput" placeholder="जिला / शहर"></div>
+    <div id="serviceGrid" class="service-grid"><div class="empty">सेवाएँ लोड हो रही हैं…</div></div>
+  </section>
+
+  <section id="providerPanel" class="section panel hidden">
+    <div class="section-head"><div><p class="eyebrow">PROVIDER</p><h2>अपनी सेवा जोड़ें</h2></div></div>
+    <form id="serviceForm" class="form-grid">
+      <label>सेवा का नाम<input name="title" required maxlength="90" placeholder="जैसे: इलेक्ट्रिशियन"></label>
+      <label>कैटेगरी<select name="category" required id="providerCategory"></select></label>
+      <label>जिला / शहर<input name="district" required maxlength="80" placeholder="जैसे: गोरखपुर"></label>
+      <label>गाँव / क्षेत्र<input name="area" maxlength="100" placeholder="क्षेत्र का नाम"></label>
+      <label>कीमत (₹)<input name="price" type="number" min="0" step="1" placeholder="वैकल्पिक"></label>
+      <label>फोन नंबर<input name="contact_phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"></label>
+      <label class="full">विवरण<textarea name="description" rows="3" maxlength="500" placeholder="अपने काम और अनुभव के बारे में लिखें"></textarea></label>
+      <button class="btn primary" type="submit">सेवा प्रकाशित करें</button>
+    </form>
+  </section>
+
+  <section id="bookingsPanel" class="section panel hidden"><div class="section-head"><div><p class="eyebrow">BOOKINGS</p><h2>मेरी बुकिंग</h2></div></div><div id="bookingList" class="stack"></div></section>
+  <section id="dashboardPanel" class="section panel hidden"><div class="section-head"><div><p class="eyebrow">DASHBOARD</p><h2>मेरा डैशबोर्ड</h2></div></div><div id="dashboardContent" class="stack"></div></section>
+
+  <section class="trust">
+    <div><b>01</b><h3>स्थानीय सेवाएँ</h3><p>अपने जिले और आसपास के क्षेत्र में सेवाएँ खोजें।</p></div>
+    <div><b>02</b><h3>सीधी बुकिंग</h3><p>सेवा प्रदाता को बुकिंग रिक्वेस्ट भेजें।</p></div>
+    <div><b>03</b><h3>सुरक्षित शुरुआत</h3><p>अकाउंट और डेटा के लिए सुरक्षित सर्वर नियम।</p></div>
+  </section>
+</main>
+
+<footer><b>KaamMitra</b><span>© 2026 • स्थानीय सेवाओं का ऑनलाइन मंच</span><small>यह शुरुआती संस्करण है। किसी सेवा की गुणवत्ता या प्रदाता की पहचान की स्वतंत्र गारंटी नहीं देता।</small></footer>
+
+<dialog id="authDialog">
+  <form id="authForm" class="dialog-card">
+    <button type="button" class="close" id="closeAuth">×</button>
+    <p class="eyebrow">WELCOME TO KAAMMITRA</p><h2 id="authHeading">अकाउंट बनाएँ / लॉगिन</h2>
+    <label>पूरा नाम<input id="authName" maxlength="80" placeholder="आपका नाम"></label>
+    <label>ईमेल<input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+    <label>पासवर्ड<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="कम से कम 8 अक्षर"></label>
+    <label>मैं हूँ<select id="authRole"><option value="customer">ग्राहक</option><option value="provider">सेवा प्रदाता</option></select></label>
+    <div class="row"><button class="btn primary" type="submit" id="signupSubmit">रजिस्टर</button><button class="btn outline" type="button" id="signinSubmit">लॉगिन</button></div>
+    <p class="hint">ईमेल वेरिफिकेशन चालू होने पर ईमेल में आए लिंक से अकाउंट सत्यापित करें।</p>
+    <p id="authMessage" class="message"></p>
+  </form>
+</dialog>
+
+<dialog id="bookingDialog">
+  <form id="bookingForm" class="dialog-card">
+    <button type="button" class="close" id="closeBooking">×</button>
+    <p class="eyebrow">BOOK SERVICE</p><h2 id="bookingTitle">बुकिंग भेजें</h2>
+    <input type="hidden" id="bookingServiceId">
+    <label>काम का पता / क्षेत्र<input id="bookingAddress" required maxlength="180" placeholder="गाँव, मोहल्ला, लैंडमार्क"></label>
+    <label>काम का विवरण<textarea id="bookingDetails" rows="3" maxlength="500" placeholder="कब और किस तरह की सेवा चाहिए?"></textarea></label>
+    <button class="btn primary" type="submit">बुकिंग रिक्वेस्ट भेजें</button><p id="bookingMessage" class="message"></p>
+  </form>
+</dialog>
+<div id="toast" role="status" class="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
